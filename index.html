@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mouliiswar S | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+body{
+    background:#0f0f0f;
+    color:white;
+    scroll-behavior:smooth;
+}
+header{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+header h1{
+    font-size:3.5rem;
+    color:#00ffcc;
+}
+header p{
+    margin-top:15px;
+    font-size:1.3rem;
+    color:#ccc;
+}
+.btn{
+    margin-top:25px;
+    padding:10px 25px;
+    border:none;
+    background:#00ffcc;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:25px;
+    transition:0.3s;
+}
+.btn:hover{
+    background:white;
+}
+section{
+    padding:70px 10%;
+}
+h2{
+    margin-bottom:30px;
+    color:#00ffcc;
+    text-align:center;
+}
+.skills, .projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+.card{
+    background:#1a1a1a;
+    padding:20px;
+    border-radius:15px;
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-10px);
+    background:#222;
+}
+a{
+    color:#00ffcc;
+    text-decoration:none;
+}
+footer{
+    text-align:center;
+    padding:20px;
+    background:#111;
+}
+.contact p{
+    margin:10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Mouliiswar S</h1>
+    <p>Aspiring Software Engineer | Problem Solver | Embedded & Web Developer</p>
+    <a href="#contact"><button class="btn">Contact Me</button></a>
+</header>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>
+        I am a 2nd Year Computer Science Engineering student at Amrita Vishwa Vidyapeetham, Tamil Nadu.
+        Passionate about coding, system design, embedded systems and problem solving.
+        I enjoy building real-world applications ranging from web platforms to embedded systems.
+    </p>
+</section>
+
+<section>
+    <h2>Skills</h2>
+    <div class="skills">
+        <div class="card">
+            <h3>Programming</h3>
+            <p>C, Python, Java</p>
+        </div>
+        <div class="card">
+            <h3>Web Development</h3>
+            <p>HTML, CSS, JavaScript</p>
+        </div>
+        <div class="card">
+            <h3>Core Subjects</h3>
+            <p>DSA, OS, COA, DBMS</p>
+        </div>
+        <div class="card">
+            <h3>Tools</h3>
+            <p>Git, VS Code, Arduino IDE</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Projects</h2>
+    <div class="projects">
+
+        <div class="card">
+            <h3>ESP32 Drone Mapping System</h3>
+            <p>Embedded system project for indoor mapping and obstacle detection using ESP32 and sensors.</p>
+        </div>
+
+        <div class="card">
+            <h3>Hotel Booking System (Java)</h3>
+            <p>OOP-based booking system with inheritance, interfaces, ArrayList, and exception handling.</p>
+        </div>
+
+        <div class="card">
+            <h3>Travel Website</h3>
+            <p>Responsive travel website with animations and categorized destinations.</p>
+        </div>
+
+        <div class="card">
+            <h3>X-O Nexus</h3>
+            <p>Game implementation with algorithmic strategies including Divide & Conquer and AI logic.</p>
+        </div>
+
+        <div class="card">
+            <h3>Lunch Token System (Python)</h3>
+            <p>Python-based token management system with queue handling and structured logic.</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>Coding Profiles</h2>
+    <p>
+        GitHub: <a href="https://github.com/wander1112" target="_blank">github.com/wander1112</a><br>
+        CodeChef: <a href="https://www.codechef.com/users/band_weasel_23" target="_blank">band_weasel_23</a>
+    </p>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>Email: mouliiswarmouli@gmail.com</p>
+    <p>Phone: 9486310833</p>
+    <p>Location: Dindigul, Tamil Nadu</p>
+</section>
+
+<footer>
+    © 2026 Mouliiswar S | Built with 💻 and Passion
+</footer>
+
+</body>
+</html>
