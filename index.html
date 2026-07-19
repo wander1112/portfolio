@@ -3,178 +3,635 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mouliiswar S | Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<title>Mouliiswar S — Software Engineer</title>
+<meta name="description" content="Mouliiswar S — CS Engineering student, embedded systems & web developer, Founding Engineer at Planzr.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
-body{
-    background:#0f0f0f;
-    color:white;
-    scroll-behavior:smooth;
-}
-header{
-    height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-}
-header h1{
-    font-size:3.5rem;
-    color:#00ffcc;
-}
-header p{
-    margin-top:15px;
-    font-size:1.3rem;
-    color:#ccc;
-}
-.btn{
-    margin-top:25px;
-    padding:10px 25px;
-    border:none;
-    background:#00ffcc;
-    color:black;
-    font-weight:bold;
-    cursor:pointer;
-    border-radius:25px;
-    transition:0.3s;
-}
-.btn:hover{
-    background:white;
-}
-section{
-    padding:70px 10%;
-}
-h2{
-    margin-bottom:30px;
-    color:#00ffcc;
-    text-align:center;
-}
-.skills, .projects{
+  :root{
+    --bg:#080b16;
+    --surface:rgba(255,255,255,0.045);
+    --surface-solid:#111a2e;
+    --border:rgba(255,255,255,0.09);
+    --border-strong:rgba(255,255,255,0.16);
+    --text:#eef1f8;
+    --muted:#9aa5bd;
+
+    --teal:#2dd4bf;
+    --cyan:#22d3ee;
+    --violet:#a78bfa;
+    --pink:#ec4899;
+    --amber:#f59e0b;
+    --orange:#fb923c;
+    --emerald:#10b981;
+    --rose:#f43f5e;
+    --blue:#3b82f6;
+
+    --radius:16px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  h1,h2,h3{font-family:'Sora', sans-serif; letter-spacing:-0.02em;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--teal);color:#04211d;}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;}
+
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- AURORA BACKGROUND ---------- */
+  .aurora{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    overflow:hidden;
+    pointer-events:none;
+  }
+  .blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:0.35;
+    animation:drift 22s ease-in-out infinite alternate;
+  }
+  .blob.b1{width:520px;height:520px; top:-120px; left:-100px; background:var(--violet); animation-delay:0s;}
+  .blob.b2{width:460px;height:460px; top:120px; right:-140px; background:var(--teal); animation-delay:-6s;}
+  .blob.b3{width:420px;height:420px; top:900px; left:10%; background:var(--amber); opacity:0.22; animation-delay:-12s;}
+  .blob.b4{width:480px;height:480px; top:1500px; right:-100px; background:var(--pink); opacity:0.22; animation-delay:-3s;}
+  .blob.b5{width:400px;height:400px; top:2300px; left:-80px; background:var(--cyan); opacity:0.2; animation-delay:-9s;}
+  @keyframes drift{
+    from{transform:translate(0,0) scale(1);}
+    to{transform:translate(40px,50px) scale(1.08);}
+  }
+
+  .grad-text{
+    background:var(--g);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(8,11,22,0.72);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  header::before{
+    content:"";
+    display:block;
+    height:3px;
+    background:linear-gradient(90deg, var(--teal), var(--violet), var(--amber), var(--pink));
+  }
+  nav{max-width:1100px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'IBM Plex Mono', monospace;font-weight:600;font-size:1.05rem;}
+  .logo .at{--g:linear-gradient(90deg, var(--teal), var(--violet));}
+  .nav-links{display:flex;gap:8px;font-family:'IBM Plex Mono', monospace;font-size:0.85rem;}
+  .nav-links a{
+    color:var(--muted);
+    padding:8px 14px;
+    border-radius:8px;
+    transition:color 0.2s, background 0.2s;
+  }
+  .nav-links a:hover{color:var(--text); background:var(--surface);}
+  .nav-toggle{display:none;}
+
+  @media (max-width:640px){
+    .nav-links{
+      position:fixed; top:60px; left:0; right:0;
+      background:var(--surface-solid);
+      flex-direction:column; gap:0;
+      border-bottom:1px solid var(--border);
+      max-height:0; overflow:hidden;
+      transition:max-height 0.3s ease;
+    }
+    .nav-links.open{max-height:280px;}
+    .nav-links a{padding:16px 28px;border-top:1px solid var(--border); border-radius:0;}
+    .nav-toggle{
+      display:block; background:none; border:1px solid var(--border);
+      color:var(--text); width:36px;height:36px;border-radius:8px;
+      font-family:'IBM Plex Mono', monospace; cursor:pointer;
+    }
+  }
+
+  /* ---------- TRACE DIVIDER ---------- */
+  .trace{width:100%; height:34px; display:block; position:relative; z-index:1;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:150px 0 90px;
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-}
-.card{
-    background:#1a1a1a;
-    padding:20px;
-    border-radius:15px;
-    transition:0.3s;
-}
-.card:hover{
-    transform:translateY(-10px);
-    background:#222;
-}
-a{
-    color:#00ffcc;
-    text-decoration:none;
-}
-footer{
-    text-align:center;
-    padding:20px;
-    background:#111;
-}
-.contact p{
-    margin:10px 0;
-}
+    grid-template-columns:1.1fr 0.9fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media (max-width:860px){.hero{grid-template-columns:1fr; padding:130px 0 50px;}}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+    margin-bottom:16px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 14px;
+    border-radius:999px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--text);
+  }
+  .eyebrow .dot-ping{width:7px;height:7px;border-radius:50%; background:var(--g,var(--teal));}
+
+  .terminal{
+    background:var(--surface);
+    backdrop-filter:blur(16px);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 24px 60px -24px rgba(0,0,0,0.7);
+  }
+  .terminal-bar{
+    display:flex; align-items:center; gap:8px; padding:12px 16px;
+    background:rgba(255,255,255,0.03);
+    border-bottom:1px solid var(--border);
+  }
+  .dot{width:10px;height:10px;border-radius:50%;}
+  .dot.red{background:#ef4444;} .dot.amber{background:#f59e0b;} .dot.green{background:#22c55e;}
+  .terminal-title{margin-left:8px;font-family:'IBM Plex Mono', monospace;font-size:0.78rem;color:var(--muted);}
+  .terminal-body{padding:26px 28px 30px;}
+  .prompt{font-family:'IBM Plex Mono', monospace;font-size:0.92rem;color:var(--teal);margin-bottom:6px;}
+  .prompt::before{content:"$ ";color:var(--muted);}
+  .type-line{
+    font-family:'IBM Plex Mono', monospace;color:var(--text);
+    white-space:nowrap;overflow:hidden;border-right:2px solid var(--cyan);
+    width:0; animation:type 2.4s steps(28,end) forwards, blink 0.8s step-end infinite;
+  }
+  @keyframes type{to{width:15.5ch;}}
+  @keyframes blink{50%{border-color:transparent;}}
+
+  .hero h1{font-size:clamp(2.1rem, 4vw, 3rem); margin:22px 0 16px;}
+  .hero p.lead{color:var(--muted); font-size:1.06rem; max-width:48ch; margin-bottom:30px;}
+
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:0.88rem;
+    padding:13px 24px; border-radius:10px; border:1px solid var(--border);
+    transition:all 0.2s; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{
+    background:linear-gradient(120deg, var(--teal), var(--cyan));
+    color:#04211d; border:none; font-weight:600;
+    box-shadow:0 10px 30px -10px rgba(45,212,191,0.55);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 34px -10px rgba(45,212,191,0.7);}
+  .btn-ghost{color:var(--text); background:var(--surface);}
+  .btn-ghost:hover{border-color:var(--violet); color:var(--violet); transform:translateY(-2px);}
+
+  /* photo panel */
+  .photo-wrap{position:relative;}
+  .photo-wrap::before{
+    content:"";
+    position:absolute; inset:-26px;
+    background:conic-gradient(from 90deg, var(--teal), var(--violet), var(--amber), var(--pink), var(--teal));
+    filter:blur(50px); opacity:0.4; z-index:-1; border-radius:50%;
+  }
+  .photo-card{
+    background:var(--surface-solid);
+    border:1px solid var(--border-strong);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 30px 80px -28px rgba(0,0,0,0.8);
+  }
+  .photo-card img{width:100%; display:block; filter:saturate(1.08) contrast(1.03);}
+  .status-bar{
+    display:flex; align-items:center; gap:8px; padding:11px 16px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--muted);
+    border-top:1px solid var(--border);
+  }
+  .status-bar .led{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:75px 0; position:relative; z-index:1;}
+  .section-head{margin-bottom:36px;}
+  section h2{font-size:clamp(1.6rem, 3vw, 2.15rem); margin:10px 0 12px;}
+  .accent-bar{width:52px;height:4px;border-radius:4px;background:var(--g); margin-top:2px;}
+  section p.section-lead{color:var(--muted); max-width:60ch;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:1.3fr 0.7fr; gap:36px; align-items:start;}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
+
+  .about-text{color:var(--muted); font-size:1.04rem;}
+  .about-text strong{color:var(--text); font-weight:600;}
+
+  .badge-card{
+    background:var(--surface);
+    backdrop-filter:blur(16px);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:26px;
+    position:relative;
+    overflow:hidden;
+  }
+  .badge-card::before{
+    content:""; position:absolute; top:0; left:0; width:100%; height:4px;
+    background:linear-gradient(90deg, var(--amber), var(--pink));
+  }
+  .badge-card .role{
+    font-family:'IBM Plex Mono', monospace; font-size:0.8rem;
+    color:var(--amber); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.05em;
+  }
+  .badge-card h3{font-size:1.2rem; margin-bottom:8px;}
+  .badge-card p{color:var(--muted); font-size:0.94rem;}
+  .badge-card a.link-out{
+    display:inline-flex; align-items:center; gap:6px; margin-top:16px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.83rem; color:var(--cyan);
+    padding:8px 0;
+  }
+  .badge-card a.link-out:hover{color:var(--teal);}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:18px;}
+  @media (max-width:860px){.skills-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:480px){.skills-grid{grid-template-columns:1fr;}}
+
+  .skill-card{
+    background:var(--surface);
+    backdrop-filter:blur(14px);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px;
+    transition:transform 0.25s, border-color 0.25s;
+  }
+  .skill-card:hover{transform:translateY(-4px); border-color:var(--border-strong);}
+  .icon-chip{
+    width:42px;height:42px;border-radius:11px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:1.05rem;
+    background:var(--chip-bg); color:var(--chip-color);
+    border:1px solid var(--chip-border);
+    margin-bottom:16px;
+  }
+  .skill-card h3{
+    font-size:0.72rem; font-family:'IBM Plex Mono', monospace; color:var(--muted);
+    text-transform:uppercase; letter-spacing:0.08em; margin-bottom:12px;
+  }
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+    padding:6px 11px; border-radius:7px;
+    background:var(--chip-bg); color:var(--chip-color);
+    border:1px solid var(--chip-border);
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:20px;}
+  @media (max-width:760px){.project-grid{grid-template-columns:1fr;}}
+
+  .project-card{
+    background:var(--surface);
+    backdrop-filter:blur(14px);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:0;
+    overflow:hidden;
+    transition:transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+  .project-card:hover{
+    transform:translateY(-5px);
+    border-color:var(--border-strong);
+    box-shadow:0 22px 50px -24px var(--glow);
+  }
+  .project-band{height:5px; background:var(--g);}
+  .project-body{padding:24px;}
+  .project-icon{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:38px;height:38px;border-radius:10px;
+    background:var(--chip-bg); font-size:1.1rem; margin-bottom:14px;
+  }
+  .project-tag{
+    display:block; font-family:'IBM Plex Mono', monospace; font-size:0.74rem;
+    color:var(--chip-color); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.04em;
+  }
+  .project-card h3{font-size:1.12rem; margin-bottom:8px;}
+  .project-card p{color:var(--muted); font-size:0.93rem;}
+  .full-span{grid-column:1 / -1;}
+
+  /* ---------- PROFILES ---------- */
+  .profile-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .profile-btn{
+    display:flex; align-items:center; gap:10px;
+    background:var(--surface); backdrop-filter:blur(12px);
+    border:1px solid var(--border); border-radius:11px;
+    padding:14px 20px; font-family:'IBM Plex Mono', monospace; font-size:0.88rem;
+    transition:border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .profile-btn:hover{border-color:var(--violet); color:var(--violet); transform:translateY(-2px);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-panel{
+    display:grid; grid-template-columns:1fr 1fr; gap:28px;
+    background:var(--surface); backdrop-filter:blur(16px);
+    border:1px solid var(--border); border-radius:var(--radius);
+    padding:34px; position:relative; overflow:hidden;
+  }
+  .contact-panel::before{
+    content:""; position:absolute; top:0;left:0; width:100%; height:4px;
+    background:linear-gradient(90deg, var(--teal), var(--violet), var(--amber));
+  }
+  @media (max-width:700px){.contact-panel{grid-template-columns:1fr;}}
+  .contact-line{font-family:'IBM Plex Mono', monospace; font-size:0.92rem; margin-bottom:12px;}
+  .contact-line .flag{color:var(--amber);}
+  .contact-line .val{color:var(--muted);}
+
+  footer{
+    border-top:1px solid var(--border); padding:30px 0; text-align:center;
+    color:var(--muted); font-family:'IBM Plex Mono', monospace; font-size:0.82rem;
+    position:relative; z-index:1;
+  }
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
 </style>
 </head>
-
 <body>
 
+<div class="aurora">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+  <div class="blob b5"></div>
+</div>
+
 <header>
-    <h1>Mouliiswar S</h1>
-    <p>Aspiring Software Engineer | Problem Solver | Embedded & Web Developer</p>
-    <a href="#contact"><button class="btn">Contact Me</button></a>
+  <nav>
+    <div class="logo">mouli<span class="grad-text at" style="--g:linear-gradient(90deg, var(--teal), var(--violet));">@</span>dev</div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+    </div>
+  </nav>
 </header>
 
-<section id="about">
-    <h2>About Me</h2>
-    <p>
-        I am a 2nd Year Computer Science Engineering student at Amrita Vishwa Vidyapeetham, Tamil Nadu.
-        Passionate about coding, system design, embedded systems and problem solving.
-        I enjoy building real-world applications ranging from web platforms to embedded systems.
-    </p>
-</section>
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <span class="eyebrow"><span class="dot-ping" style="--g:var(--teal);"></span>software engineer · student</span>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+            <span class="terminal-title">bash — mouli@amrita</span>
+          </div>
+          <div class="terminal-body">
+            <div class="prompt">whoami</div>
+            <div class="type-line">mouliiswar_s</div>
+          </div>
+        </div>
+        <h1>Building <span class="grad-text" style="--g:linear-gradient(90deg, var(--teal), var(--cyan));">embedded systems</span>, web platforms &amp; <span class="grad-text" style="--g:linear-gradient(90deg, var(--violet), var(--pink));">Planzr's</span> core apps.</h1>
+        <p class="lead">2nd-year CS Engineering student at Amrita Vishwa Vidyapeetham, and Founding Engineer at Planzr — where I help architect the core applications behind India's school ERP platform.</p>
+        <div class="btn-row">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+        </div>
+      </div>
+      <div class="photo-wrap">
+        <div class="photo-card">
+          <img src="mouli.jpg" alt="Mouliiswar S working at his desk">
+          <div class="status-bar"><span class="led"></span> building something new</div>
+        </div>
+      </div>
+    </section>
+  </div>
 
-<section>
-    <h2>Skills</h2>
-    <div class="skills">
-        <div class="card">
-            <h3>Programming</h3>
-            <p>C, Python, Java</p>
-        </div>
-        <div class="card">
-            <h3>Web Development</h3>
-            <p>HTML, CSS, JavaScript</p>
-        </div>
-        <div class="card">
-            <h3>Core Subjects</h3>
-            <p>DSA, OS, COA, DBMS</p>
-        </div>
-        <div class="card">
-            <h3>Tools</h3>
-            <p>Git, VS Code, Arduino IDE</p>
-        </div>
-    </div>
-</section>
+  <svg class="trace" viewBox="0 0 1080 34" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient></defs>
+    <path d="M0 17 H180 L210 5 H420 L450 29 H700 L730 17 H1080" fill="none" stroke="url(#tg1)" stroke-width="2" opacity="0.55"/>
+    <circle cx="210" cy="5" r="4" fill="#f59e0b"/>
+    <circle cx="450" cy="29" r="4" fill="#2dd4bf"/>
+    <circle cx="730" cy="17" r="4" fill="#a78bfa"/>
+  </svg>
 
-<section>
-    <h2>Projects</h2>
-    <div class="projects">
+  <div class="wrap">
+    <section id="about" class="reveal">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot-ping" style="--g:var(--amber);"></span>about</span>
+        <h2>From breadboards to backend.</h2>
+        <div class="accent-bar" style="--g:linear-gradient(90deg, var(--amber), var(--pink));"></div>
+      </div>
+      <div class="about-grid">
+        <p class="about-text">
+          I'm a <strong>Computer Science Engineering</strong> student at Amrita Vishwa Vidyapeetham, Tamil Nadu, with a habit of taking things apart — circuits, codebases, problems — to see how they actually work.
+          I enjoy building real-world applications that span <strong>embedded systems</strong> and <strong>web platforms</strong>, and I care as much about clean system design as I do about a project that actually ships.
+        </p>
+        <div class="badge-card">
+          <div class="role">currently</div>
+          <h3>Founding Engineer — Planzr</h3>
+          <p>Core Applications Architect, helping build the AI-driven school ERP platform used by institutions across India.</p>
+          <a href="https://planzr.com/team" class="link-out" target="_blank" rel="noopener">View team profile →</a>
+        </div>
+      </div>
+    </section>
+  </div>
 
-        <div class="card">
+  <svg class="trace" viewBox="0 0 1080 34" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="tg2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/><stop offset="0.5" stop-color="#22d3ee"/><stop offset="1" stop-color="#ec4899"/>
+    </linearGradient></defs>
+    <path d="M0 17 H250 L280 29 H520 L550 5 H820 L850 17 H1080" fill="none" stroke="url(#tg2)" stroke-width="2" opacity="0.55"/>
+    <circle cx="280" cy="29" r="4" fill="#22d3ee"/>
+    <circle cx="550" cy="5" r="4" fill="#f59e0b"/>
+    <circle cx="850" cy="17" r="4" fill="#a78bfa"/>
+  </svg>
+
+  <div class="wrap">
+    <section id="skills" class="reveal">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot-ping" style="--g:var(--cyan);"></span>skills</span>
+        <h2>Toolkit</h2>
+        <div class="accent-bar" style="--g:linear-gradient(90deg, var(--teal), var(--cyan));"></div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card" style="--chip-bg:rgba(245,158,11,0.14); --chip-color:#f59e0b; --chip-border:rgba(245,158,11,0.35);">
+          <div class="icon-chip">λ</div>
+          <h3>Programming</h3>
+          <div class="tag-row"><span class="tag">C</span><span class="tag">Python</span><span class="tag">Java</span></div>
+        </div>
+        <div class="skill-card" style="--chip-bg:rgba(34,211,238,0.14); --chip-color:#22d3ee; --chip-border:rgba(34,211,238,0.35);">
+          <div class="icon-chip">&lt;/&gt;</div>
+          <h3>Web Development</h3>
+          <div class="tag-row"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </div>
+        <div class="skill-card" style="--chip-bg:rgba(167,139,250,0.14); --chip-color:#a78bfa; --chip-border:rgba(167,139,250,0.35);">
+          <div class="icon-chip">Σ</div>
+          <h3>Core Subjects</h3>
+          <div class="tag-row"><span class="tag">DSA</span><span class="tag">OS</span><span class="tag">COA</span><span class="tag">DBMS</span></div>
+        </div>
+        <div class="skill-card" style="--chip-bg:rgba(59,130,246,0.14); --chip-color:#3b82f6; --chip-border:rgba(59,130,246,0.35);">
+          <div class="icon-chip">⚙</div>
+          <h3>Tools</h3>
+          <div class="tag-row"><span class="tag">Git</span><span class="tag">VS Code</span><span class="tag">Arduino IDE</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <svg class="trace" viewBox="0 0 1080 34" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="tg3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e0b"/><stop offset="0.5" stop-color="#f43f5e"/><stop offset="1" stop-color="#10b981"/>
+    </linearGradient></defs>
+    <path d="M0 17 H150 L180 5 H400 L430 29 H680 L710 17 H1080" fill="none" stroke="url(#tg3)" stroke-width="2" opacity="0.55"/>
+    <circle cx="180" cy="5" r="4" fill="#a78bfa"/>
+    <circle cx="430" cy="29" r="4" fill="#f59e0b"/>
+    <circle cx="710" cy="17" r="4" fill="#22d3ee"/>
+  </svg>
+
+  <div class="wrap">
+    <section id="projects" class="reveal">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot-ping" style="--g:var(--pink);"></span>projects</span>
+        <h2>Things I've built</h2>
+        <div class="accent-bar" style="--g:linear-gradient(90deg, var(--pink), var(--violet));"></div>
+      </div>
+      <div class="project-grid">
+        <div class="project-card" style="--g:linear-gradient(90deg, var(--amber), var(--orange)); --glow:rgba(245,158,11,0.35); --chip-bg:rgba(245,158,11,0.14); --chip-color:#f59e0b;">
+          <div class="project-band"></div>
+          <div class="project-body">
+            <div class="project-icon">📡</div>
+            <span class="project-tag">embedded</span>
             <h3>ESP32 Drone Mapping System</h3>
-            <p>Embedded system project for indoor mapping and obstacle detection using ESP32 and sensors.</p>
+            <p>Embedded system for indoor mapping and obstacle detection using ESP32 and sensor arrays.</p>
+          </div>
         </div>
-
-        <div class="card">
-            <h3>Hotel Booking System (Java)</h3>
-            <p>OOP-based booking system with inheritance, interfaces, ArrayList, and exception handling.</p>
+        <div class="project-card" style="--g:linear-gradient(90deg, var(--violet), var(--pink)); --glow:rgba(167,139,250,0.35); --chip-bg:rgba(167,139,250,0.14); --chip-color:#a78bfa;">
+          <div class="project-band"></div>
+          <div class="project-body">
+            <div class="project-icon">☕</div>
+            <span class="project-tag">oop · java</span>
+            <h3>Hotel Booking System</h3>
+            <p>OOP-based booking system built with inheritance, interfaces, ArrayList, and exception handling.</p>
+          </div>
         </div>
-
-        <div class="card">
+        <div class="project-card" style="--g:linear-gradient(90deg, var(--teal), var(--cyan)); --glow:rgba(45,212,191,0.35); --chip-bg:rgba(45,212,191,0.14); --chip-color:#2dd4bf;">
+          <div class="project-band"></div>
+          <div class="project-body">
+            <div class="project-icon">🌐</div>
+            <span class="project-tag">web</span>
             <h3>Travel Website</h3>
-            <p>Responsive travel website with animations and categorized destinations.</p>
+            <p>Responsive travel website with animations and categorized destination browsing.</p>
+          </div>
         </div>
-
-        <div class="card">
+        <div class="project-card" style="--g:linear-gradient(90deg, var(--rose), var(--pink)); --glow:rgba(244,63,94,0.35); --chip-bg:rgba(244,63,94,0.14); --chip-color:#f43f5e;">
+          <div class="project-band"></div>
+          <div class="project-body">
+            <div class="project-icon">♟️</div>
+            <span class="project-tag">algorithms</span>
             <h3>X-O Nexus</h3>
-            <p>Game implementation with algorithmic strategies including Divide & Conquer and AI logic.</p>
+            <p>Game implementation using algorithmic strategies including Divide &amp; Conquer and AI logic.</p>
+          </div>
         </div>
-
-        <div class="card">
-            <h3>Lunch Token System (Python)</h3>
+        <div class="project-card full-span" style="--g:linear-gradient(90deg, var(--emerald), var(--teal)); --glow:rgba(16,185,129,0.35); --chip-bg:rgba(16,185,129,0.14); --chip-color:#10b981;">
+          <div class="project-band"></div>
+          <div class="project-body">
+            <div class="project-icon">🐍</div>
+            <span class="project-tag">python</span>
+            <h3>Lunch Token System</h3>
             <p>Python-based token management system with queue handling and structured logic.</p>
+          </div>
         </div>
+      </div>
 
-    </div>
-</section>
+      <div style="margin-top:40px;">
+        <span class="eyebrow"><span class="dot-ping" style="--g:var(--blue);"></span>coding profiles</span>
+        <div class="profile-row" style="margin-top:16px;">
+          <a class="profile-btn" href="https://github.com/wander1112" target="_blank" rel="noopener">↗ github.com/wander1112</a>
+          <a class="profile-btn" href="https://www.codechef.com/users/band_weasel_23" target="_blank" rel="noopener">↗ codechef: band_weasel_23</a>
+        </div>
+      </div>
+    </section>
+  </div>
 
-<section>
-    <h2>Coding Profiles</h2>
-    <p>
-        GitHub: <a href="https://github.com/wander1112" target="_blank">github.com/wander1112</a><br>
-        CodeChef: <a href="https://www.codechef.com/users/band_weasel_23" target="_blank">band_weasel_23</a>
-    </p>
-</section>
+  <svg class="trace" viewBox="0 0 1080 34" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="tg4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/><stop offset="0.5" stop-color="#f59e0b"/><stop offset="1" stop-color="#ec4899"/>
+    </linearGradient></defs>
+    <path d="M0 17 H300 L330 29 H560 L590 5 H860 L890 17 H1080" fill="none" stroke="url(#tg4)" stroke-width="2" opacity="0.55"/>
+    <circle cx="330" cy="29" r="4" fill="#f59e0b"/>
+    <circle cx="590" cy="5" r="4" fill="#2dd4bf"/>
+    <circle cx="890" cy="17" r="4" fill="#a78bfa"/>
+  </svg>
 
-<section id="contact" class="contact">
-    <h2>Contact</h2>
-    <p>Email: mouliiswarmouli@gmail.com</p>
-    <p>Phone: 9486310833</p>
-    <p>Location: Dindigul, Tamil Nadu</p>
-</section>
+  <div class="wrap">
+    <section id="contact" class="reveal">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot-ping" style="--g:var(--teal);"></span>contact</span>
+        <h2>Let's talk</h2>
+        <div class="accent-bar" style="--g:linear-gradient(90deg, var(--teal), var(--violet));"></div>
+        <p class="section-lead" style="margin-top:14px;">Open to internships, collaborations, and interesting problems.</p>
+      </div>
+      <div class="contact-panel">
+        <div>
+          <div class="contact-line"><span class="flag">--email</span> <span class="val">mouliiswarmouli@gmail.com</span></div>
+          <div class="contact-line"><span class="flag">--phone</span> <span class="val">+91 94863 10833</span></div>
+          <div class="contact-line"><span class="flag">--location</span> <span class="val">Dindigul, Tamil Nadu</span></div>
+        </div>
+        <div class="btn-row" style="align-items:flex-start;">
+          <a href="mailto:mouliiswarmouli@gmail.com" class="btn btn-primary">Email Me</a>
+          <a href="tel:+919486310833" class="btn btn-ghost">Call Me</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
 
 <footer>
-    © 2026 Mouliiswar S | Built with 💻 and Passion
+  © 2026 Mouliiswar S — built with 💻 and passion
 </footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
 
 </body>
 </html>
